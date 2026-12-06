@@ -9,7 +9,8 @@ API_KEY = os.getenv("API_KEY")  # اضبطه في Environment Variables على R
 app = FastAPI(title="Customers API (raw data)")
 
 # الداتا بتتقرأ زي ما هي: كل القيم نصوص، والخلايا الفاضية بس هي اللي بتبقى null
-df = pd.read_csv("customer_dataset.csv", dtype=str, keep_default_na=False, na_values=[""])
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+df = pd.read_csv(os.path.join(BASE_DIR, "customer_dataset.csv"), dtype=str, keep_default_na=False, na_values=[""])
 df = df.astype(object).where(df.notna(), None)
 
 
